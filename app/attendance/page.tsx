@@ -86,8 +86,8 @@ export default function AttendancePage() {
         {
           fps: 15,
           qrbox: {
-            width: 240,
-            height: 240,
+            width: 220,
+            height: 220,
           },
           aspectRatio: 1.0,
         },
@@ -175,18 +175,15 @@ export default function AttendancePage() {
       return;
     }
 
-    const { error } = await supabase
-      .schema("amigos")
-      .from("attendance_logs")
-      .insert({
-        member_id: member.id,
-        member_code: member.member_code,
-        member_name: member.full_name,
-        branch_id: member.branch_id,
-        attendance_type: "TIME_IN",
-        attendance_time: new Date().toISOString(),
-        created_by: profile?.id,
-      });
+    const { error } = await supabase.schema("amigos").from("attendance_logs").insert({
+      member_id: member.id,
+      member_code: member.member_code,
+      member_name: member.full_name,
+      branch_id: member.branch_id,
+      attendance_type: "TIME_IN",
+      attendance_time: new Date().toISOString(),
+      created_by: profile?.id,
+    });
 
     if (error) {
       setMessage(error.message);
@@ -206,13 +203,15 @@ export default function AttendancePage() {
   };
 
   return (
-    <main className="flex h-screen overflow-hidden bg-[#050505] text-white">
+    <main className="flex min-h-screen bg-[#050505] text-white">
       <Sidebar active="Attendance" />
 
-      <section className="flex flex-1 flex-col overflow-hidden">
-        <header className="flex h-[70px] items-center justify-between border-b border-yellow-400/10 bg-black px-5">
+      <section className="flex min-w-0 flex-1 flex-col">
+        <header className="flex min-h-[70px] flex-col gap-3 border-b border-yellow-400/10 bg-black px-4 py-4 sm:flex-row sm:items-center sm:justify-between md:px-5">
           <div>
-            <h1 className="text-2xl font-black text-white">Attendance</h1>
+            <h1 className="text-xl font-black text-white sm:text-2xl">
+              Attendance
+            </h1>
             <p className="mt-1 text-xs text-gray-400">
               Record member time-in using QR scanner or manual Gym ID.
             </p>
@@ -220,19 +219,19 @@ export default function AttendancePage() {
 
           <button
             onClick={() => (window.location.href = "/choose")}
-            className="rounded-lg border border-yellow-400/50 px-4 py-2 text-xs font-bold tracking-widest text-yellow-400 transition hover:bg-yellow-400 hover:text-black"
+            className="w-full rounded-lg border border-yellow-400/50 px-4 py-2 text-xs font-bold tracking-widest text-yellow-400 transition hover:bg-yellow-400 hover:text-black sm:w-auto"
           >
             BACK
           </button>
         </header>
 
-        <div className="flex-1 overflow-hidden p-3">
-          <div className="grid h-full grid-rows-[1fr_150px] gap-3">
-            <div className="grid min-h-0 grid-cols-[1.15fr_0.85fr] gap-3">
+        <div className="flex-1 overflow-y-auto p-3 md:p-4">
+          <div className="grid gap-4 xl:grid-rows-[1fr_170px]">
+            <div className="grid gap-4 xl:grid-cols-[1.15fr_0.85fr]">
               <div className="rounded-xl border border-yellow-400/15 bg-black p-4 shadow-[0_0_14px_rgba(250,204,21,0.04)]">
-                <div className="mb-3 flex items-center justify-between">
+                <div className="mb-3 flex items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-lg font-black text-white">
+                    <h2 className="text-base font-black text-white sm:text-lg">
                       Scan Gym ID
                     </h2>
                     <p className="text-xs text-gray-500">
@@ -240,12 +239,12 @@ export default function AttendancePage() {
                     </p>
                   </div>
 
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-yellow-400/10 text-yellow-400">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-yellow-400/10 text-yellow-400">
                     <ScannerIcon />
                   </div>
                 </div>
 
-                <div className="relative mx-auto h-[calc(100%-72px)] max-w-[520px] overflow-hidden rounded-xl border border-yellow-400/20 bg-zinc-950 p-3">
+                <div className="relative mx-auto h-[360px] max-w-[520px] overflow-hidden rounded-xl border border-yellow-400/20 bg-zinc-950 p-3 sm:h-[430px] xl:h-[calc(100%-72px)]">
                   <div className="absolute left-0 top-0 z-10 h-9 w-9 border-l-4 border-t-4 border-yellow-400" />
                   <div className="absolute right-0 top-0 z-10 h-9 w-9 border-r-4 border-t-4 border-yellow-400" />
                   <div className="absolute bottom-0 left-0 z-10 h-9 w-9 border-b-4 border-l-4 border-yellow-400" />
@@ -266,11 +265,11 @@ export default function AttendancePage() {
                 )}
               </div>
 
-              <div className="grid min-h-0 grid-rows-[auto_1fr] gap-3">
+              <div className="grid gap-4">
                 <div className="rounded-xl border border-yellow-400/15 bg-black p-4 shadow-[0_0_14px_rgba(250,204,21,0.04)]">
-                  <div className="mb-3 flex items-center justify-between">
+                  <div className="mb-3 flex items-center justify-between gap-3">
                     <div>
-                      <h2 className="text-lg font-black text-white">
+                      <h2 className="text-base font-black text-white sm:text-lg">
                         Manual Entry
                       </h2>
                       <p className="text-xs text-gray-500">
@@ -278,7 +277,7 @@ export default function AttendancePage() {
                       </p>
                     </div>
 
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-yellow-400/10 text-yellow-400">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-yellow-400/10 text-yellow-400">
                       <KeyboardIcon />
                     </div>
                   </div>
@@ -355,9 +354,9 @@ export default function AttendancePage() {
                 </p>
               </div>
 
-              <div className="h-[100px] overflow-hidden rounded-lg border border-yellow-400/10">
-                <table className="w-full text-xs">
-                  <thead className="bg-zinc-950 text-[10px] uppercase text-gray-500">
+              <div className="max-h-[220px] overflow-auto rounded-lg border border-yellow-400/10 xl:max-h-[110px]">
+                <table className="w-full min-w-[720px] text-xs">
+                  <thead className="sticky top-0 z-20 bg-zinc-950 text-[10px] uppercase text-gray-500">
                     <tr>
                       <th className="px-3 py-2 text-left">Name</th>
                       <th className="px-3 py-2 text-left">Gym ID</th>
@@ -378,7 +377,7 @@ export default function AttendancePage() {
                         </td>
                       </tr>
                     ) : (
-                      recentLogs.slice(0, 3).map((log) => {
+                      recentLogs.slice(0, 6).map((log) => {
                         const date = new Date(log.attendance_time);
 
                         return (

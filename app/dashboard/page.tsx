@@ -316,13 +316,13 @@ export default function DashboardPage() {
   };
 
   return (
-    <main className="flex h-screen overflow-hidden bg-[#050505] text-white">
+    <main className="flex min-h-screen bg-[#050505] text-white">
       <Sidebar active="Dashboard" />
 
-      <section className="flex flex-1 flex-col overflow-hidden">
-        <header className="flex h-[86px] items-center justify-between border-b border-yellow-400/10 bg-black px-5">
+      <section className="flex min-w-0 flex-1 flex-col">
+        <header className="flex min-h-[86px] flex-col gap-4 border-b border-yellow-400/10 bg-black px-4 py-4 lg:flex-row lg:items-center lg:justify-between lg:px-5">
           <div>
-            <h1 className="text-2xl font-black text-white">Dashboard</h1>
+            <h1 className="text-xl font-black text-white sm:text-2xl">Dashboard</h1>
 
             <p className="mt-1 text-xs text-gray-400">
               Welcome back,{" "}
@@ -332,7 +332,7 @@ export default function DashboardPage() {
             </p>
           </div>
 
-          <div className="flex items-end gap-3">
+          <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:w-auto lg:grid-cols-none lg:flex lg:items-end">
             {isGlobalUser ? (
               <div>
                 <label className="mb-1 block text-[11px] text-gray-500">
@@ -342,7 +342,7 @@ export default function DashboardPage() {
                 <select
                   value={selectedBranch}
                   onChange={(e) => setSelectedBranch(e.target.value)}
-                  className="h-9 w-44 rounded-lg border border-yellow-400/30 bg-black px-3 text-xs font-bold text-yellow-400 outline-none"
+                  className="h-9 w-full rounded-lg border border-yellow-400/30 bg-black px-3 text-xs font-bold text-yellow-400 outline-none lg:w-44"
                 >
                   <option value="all">All Branches</option>
 
@@ -371,7 +371,7 @@ export default function DashboardPage() {
                 selected={dateFrom}
                 onChange={(date: Date | null) => setDateFrom(date)}
                 dateFormat="yyyy-MM-dd"
-                className="h-9 w-36 rounded-lg border border-yellow-400/30 bg-black px-3 text-xs font-bold text-yellow-400 outline-none"
+                className="h-9 w-full rounded-lg border border-yellow-400/30 bg-black px-3 text-xs font-bold text-yellow-400 outline-none lg:w-36"
                 calendarClassName="amigos-datepicker"
                 popperClassName="z-[9999]"
               />
@@ -387,7 +387,7 @@ export default function DashboardPage() {
                 onChange={(date: Date | null) => setDateTo(date)}
                 dateFormat="yyyy-MM-dd"
                 minDate={dateFrom || undefined}
-                className="h-9 w-36 rounded-lg border border-yellow-400/30 bg-black px-3 text-xs font-bold text-yellow-400 outline-none"
+                className="h-9 w-full rounded-lg border border-yellow-400/30 bg-black px-3 text-xs font-bold text-yellow-400 outline-none lg:w-36"
                 calendarClassName="amigos-datepicker"
                 popperClassName="z-[9999]"
               />
@@ -395,20 +395,25 @@ export default function DashboardPage() {
 
             <button
               onClick={resetDateFilter}
-              className="h-9 rounded-lg border border-yellow-400/40 bg-black px-4 text-xs font-black tracking-widest text-yellow-400 transition hover:bg-yellow-400 hover:text-black"
+              className="h-9 w-full rounded-lg border border-yellow-400/40 bg-black px-4 text-xs font-black tracking-widest text-yellow-400 transition hover:bg-yellow-400 hover:text-black lg:w-auto"
             >
               RESET
             </button>
           </div>
         </header>
 
-        <div className="flex-1 overflow-y-auto p-6">
-          <div className="grid gap-6">
-            <div className="grid grid-cols-6 gap-5">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-4 lg:p-6">
+          <div className="grid gap-4 lg:gap-6">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 2xl:gap-5">
               <DashboardCard title="Total Members" value={totalMembers} subtitle="Selected range" icon={<UsersIcon />} />
               <DashboardCard title="Active Members" value={activeMembers} subtitle="Valid" icon={<UserCheckIcon />} />
               <DashboardCard title="Today Check-ins" value={todayLogs.length} subtitle="Today" icon={<CalendarCheckIcon />} />
-              <DashboardCard title="Peak Hour"value={peakHour?.hour || "--"}subtitle={`${peakHour?.checkins || 0} Check-ins`}icon={<CalendarCheckIcon />}/>
+              <DashboardCard
+                title="Peak Hour"
+                value={peakHour?.hour || "--"}
+                subtitle={`${peakHour?.checkins || 0} Check-ins`}
+                icon={<CalendarCheckIcon />}
+              />
 
               {!isEmployee ? (
                 <DashboardCard title="Range Sales" value={formatPeso(filteredSales)} subtitle="By start date" icon={<PesoIcon />} />
@@ -423,8 +428,8 @@ export default function DashboardPage() {
               )}
             </div>
 
-            <div className="grid grid-cols-[2fr_1fr] gap-5">
-              <ChartCard title="Check-ins Overview" className="h-[230px]">
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-[2fr_1fr] xl:gap-5">
+              <ChartCard title="Check-ins Overview" className="h-[250px] sm:h-[260px] xl:h-[230px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={checkinTrendData}>
                     <CartesianGrid stroke="rgba(255,255,255,0.05)" />
@@ -443,8 +448,8 @@ export default function DashboardPage() {
                 </ResponsiveContainer>
               </ChartCard>
 
-              <ChartCard title="Membership Status" className="h-[230px]">
-                <div className="grid h-full grid-cols-[110px_1fr] gap-4">
+              <ChartCard title="Membership Status" className="h-[250px] sm:h-[260px] xl:h-[230px]">
+                <div className="grid h-full grid-cols-1 gap-4 sm:grid-cols-[110px_1fr]">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie
@@ -473,7 +478,7 @@ export default function DashboardPage() {
             </div>
 
             {!isEmployee ? (
-              <div className="grid grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3 xl:gap-5">
                 <ChartCard title="Sales Overview" className="h-[260px]">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={salesTrendData}>
@@ -499,7 +504,7 @@ export default function DashboardPage() {
                 </ChartCard>
 
                 <ChartCard title="Members by Branch" className="h-[260px]">
-                  <div className="grid h-full grid-cols-[95px_1fr] items-center gap-4">
+                  <div className="grid h-full grid-cols-1 items-center gap-4 sm:grid-cols-[95px_1fr]">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
                         <Pie
@@ -537,7 +542,7 @@ export default function DashboardPage() {
                 </ChartCard>
               </div>
             ) : (
-              <div className="grid grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3 xl:gap-5">
                 <ChartCard title="New Members Growth" className="h-[260px]">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={newMembersTrendData}>
@@ -580,8 +585,8 @@ export default function DashboardPage() {
               </div>
             )}
 
-            <div className="grid grid-cols-[0.8fr_1.2fr] gap-5">
-              <ChartCard title="Peak Check-in Hours (24 Hours)" className="min-h-[280px]">
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-[0.8fr_1.2fr] xl:gap-5">
+              <ChartCard title="Peak Check-in Hours (24 Hours)" className="h-[300px] sm:h-[320px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={hourlyCheckinData}>
                     <CartesianGrid stroke="rgba(255,255,255,0.05)" />
@@ -622,8 +627,8 @@ export default function DashboardPage() {
               </ChartCard>
 
               <ChartCard title="Recent Time-ins" className="min-h-[230px]">
-                <div className="overflow-hidden rounded-lg border border-yellow-400/10">
-                  <table className="w-full text-[11px]">
+                <div className="overflow-auto rounded-lg border border-yellow-400/10">
+                  <table className="w-full min-w-[620px] text-[11px]">
                     <thead className="bg-zinc-950 uppercase text-gray-500">
                       <tr>
                         <th className="px-3 py-2 text-left">Name</th>
@@ -715,7 +720,7 @@ function DashboardCard({ title, value, subtitle, icon }: any) {
         <p className="truncate text-[11px] text-gray-400">{title}</p>
       </div>
 
-      <h2 className="text-xl font-black text-white">{value}</h2>
+      <h2 className="truncate text-lg font-black text-white sm:text-xl">{value}</h2>
       <p className="text-[11px] text-gray-500">{subtitle}</p>
     </div>
   );
@@ -727,7 +732,7 @@ function ChartCard({ title, children, className = "" }: any) {
       className={`rounded-xl border border-yellow-400/15 bg-black p-4 shadow-[0_0_12px_rgba(250,204,21,0.04)] ${className}`}
     >
       <h2 className="mb-3 text-sm font-black text-white">{title}</h2>
-      <div className="h-[calc(100%-32px)] min-h-[120px]">{children}</div>
+      <div className="h-[calc(100%-32px)] min-h-[120px] overflow-hidden">{children}</div>
     </div>
   );
 }
