@@ -226,7 +226,7 @@ export default function BranchesPage() {
       <Sidebar active="Branches" />
 
       <section className="flex flex-1 flex-col overflow-hidden">
-        <header className="flex h-[70px] items-center justify-between border-b border-yellow-400/10 bg-black px-5">
+        <header className="flex min-h-[70px] flex-col gap-3 border-b border-yellow-400/10 bg-black px-4 py-4 lg:flex-row lg:items-center lg:justify-between lg:px-5">
           <div>
             <h1 className="text-2xl font-black text-white">Branches</h1>
             <p className="mt-1 text-xs text-gray-400">
@@ -242,8 +242,8 @@ export default function BranchesPage() {
           </button>
         </header>
 
-        <div className="grid flex-1 grid-rows-[64px_190px_1fr] gap-5 overflow-hidden p-4">
-          <div className="grid grid-cols-4 gap-5">
+        <div className="grid flex-1 gap-4 overflow-y-auto p-3 lg:grid-rows-[64px_190px_1fr] lg:gap-5 lg:p-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
             <StatCard label="Total" value={branches.length} />
             <StatCard label="Active" value={activeBranches} />
             <StatCard label="Inactive" value={inactiveBranches} />
@@ -252,7 +252,7 @@ export default function BranchesPage() {
 
           <div className="rounded-xl border border-yellow-400/15 bg-black p-4">
             {selectedBranch ? (
-              <div className="flex h-full items-center gap-5">
+              <div className="flex h-full flex-col gap-4 lg:flex-row lg:items-center">
                 <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-yellow-400/30 bg-yellow-400/10 text-3xl font-black text-yellow-400">
                   {selectedBranch.branch_name?.charAt(0)}
                 </div>
@@ -270,7 +270,7 @@ export default function BranchesPage() {
                     {selectedBranch.branch_code}
                   </p>
 
-                  <div className="mt-4 grid grid-cols-5 gap-3">
+                  <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
                     <MiniInfo label="City" value={selectedBranch.city || "-"} />
                     <MiniInfo
                       label="Province"
@@ -309,7 +309,7 @@ export default function BranchesPage() {
             )}
           </div>
 
-          <div className="grid min-h-0 grid-cols-[240px_1fr] gap-5">
+          <div className="grid min-h-0 gap-4 lg:grid-cols-[240px_1fr] lg:gap-5">
             <div className="flex h-full min-h-0 flex-col rounded-xl border border-yellow-400/15 bg-black p-4">
               <h2 className="mb-3 text-sm font-black text-white">Filters</h2>
 
@@ -352,8 +352,8 @@ export default function BranchesPage() {
                 </p>
               </div>
 
-              <div className="h-[270px] overflow-y-auto overflow-x-hidden rounded-lg border border-yellow-400/10">
-                <table className="w-full border-collapse-separate border-spacing-0 text-xs">
+              <div className="h-[350px] overflow-auto rounded-lg border border-yellow-400/10 lg:h-[270px]">
+                <table className="min-w-[900px] w-full border-collapse-separate border-spacing-0 text-xs">
                   <thead className="sticky top-0 z-30 bg-[#080808] text-[10px] uppercase text-gray-500 shadow-[0_2px_0_rgba(250,204,21,0.25)]">
                     <tr>
                       <th className="px-3 py-2 text-left">Code</th>
@@ -445,7 +445,7 @@ export default function BranchesPage() {
             </div>
 
             <form onSubmit={handleRegisterBranch} className="space-y-3">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                 <FormInput
                   placeholder="Branch Code"
                   required

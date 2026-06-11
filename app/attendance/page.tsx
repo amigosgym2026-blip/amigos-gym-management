@@ -86,8 +86,8 @@ export default function AttendancePage() {
         {
           fps: 15,
           qrbox: {
-            width: 220,
-            height: 220,
+            width: 190,
+            height: 190,
           },
           aspectRatio: 1.0,
         },
@@ -244,7 +244,7 @@ export default function AttendancePage() {
                   </div>
                 </div>
 
-                <div className="relative mx-auto h-[360px] max-w-[520px] overflow-hidden rounded-xl border border-yellow-400/20 bg-zinc-950 p-3 sm:h-[430px] xl:h-[calc(100%-72px)]">
+                <div className="relative mx-auto aspect-square w-full max-w-[320px] overflow-hidden rounded-xl border border-yellow-400/20 bg-zinc-950 p-2 sm:max-w-[420px] lg:max-w-[520px]">
                   <div className="absolute left-0 top-0 z-10 h-9 w-9 border-l-4 border-t-4 border-yellow-400" />
                   <div className="absolute right-0 top-0 z-10 h-9 w-9 border-r-4 border-t-4 border-yellow-400" />
                   <div className="absolute bottom-0 left-0 z-10 h-9 w-9 border-b-4 border-l-4 border-yellow-400" />
@@ -254,7 +254,7 @@ export default function AttendancePage() {
 
                   <div
                     id="reader"
-                    className="h-full min-h-[300px] w-full overflow-hidden rounded-lg bg-black"
+                    className="h-full w-full overflow-hidden rounded-lg bg-black"
                   />
                 </div>
 
