@@ -63,12 +63,15 @@ export default function LoginPage() {
 
   return (
     <main
-      className="min-h-screen bg-black bg-cover bg-center bg-no-repeat flex items-center justify-end pr-32"
+      className=" flex min-h-screen items-center justify-center
+                  bg-black bg-cover bg-center bg-no-repeat
+                  px-4 sm:px-6 md:px-10 lg:justify-end lg:pr-24 xl:pr-32
+                "
       style={{ backgroundImage: "url('/images/Amigos Login BG.png')" }}
     >
-      <div className="w-full max-w-[390px] mr-10 rounded-[24px] overflow-hidden border-2 border-yellow-400 shadow-2xl bg-white">
-        <div className="bg-black px-6 py-7 text-center">
-          <h1 className="text-3xl font-black italic tracking-wider text-yellow-400">
+      <div className="w-full max-w-[390px] rounded-[24px] overflow-hidden border-2 border-yellow-400 bg-white shadow-2xl lg:mr-10">
+      <div className="bg-black px-6 py-7 text-center">
+          <h1 className="text-2xl font-black italic tracking-wider text-yellow-400 sm:text-3xl">
             WELCOME BACK
           </h1>
           <p className="mt-3 text-xs tracking-[0.25em] text-white">
@@ -81,14 +84,14 @@ export default function LoginPage() {
             e.preventDefault();
             handleLogin();
           }}
-          className="p-7 space-y-4"
+          className="space-y-4 p-5 sm:p-7"
         >
           <input
             type="text"
             placeholder="Username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="w-full rounded-xl border border-gray-400 px-5 py-4 text-black outline-none focus:border-yellow-400"
+            className="w-full rounded-xl border border-gray-400 px-4 py-3 text-black outline-none focus:border-yellow-400 sm:px-5 sm:py-4"
           />
 
           <input
@@ -96,12 +99,12 @@ export default function LoginPage() {
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-xl border border-gray-400 px-5 py-4 text-black outline-none focus:border-yellow-400"
+            className="w-full rounded-xl border border-gray-400 px-4 py-3 text-black outline-none focus:border-yellow-400 sm:px-5 sm:py-4"
           />
 
           <button
             type="submit"
-            className="w-full rounded-xl bg-yellow-400 py-4 font-black italic tracking-[0.25em] text-black hover:bg-yellow-300 transition"
+            className="w-full rounded-xl bg-yellow-400 py-3 font-black italic tracking-[0.15em] text-black transition hover:bg-yellow-300 sm:py-4 sm:tracking-[0.25em]"
           >
             LOGIN
           </button>
